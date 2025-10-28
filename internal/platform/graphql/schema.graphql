@@ -1,0 +1,41 @@
+type User {
+  id: ID!
+  email: String!
+  role: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type RegisterResult {
+  userId: ID!
+  email: String!
+  role: String!
+  message: String!
+}
+
+type LoginResult {
+  token: String!
+  userId: ID!
+  email: String!
+  role: String!
+  message: String!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Query {
+  me: User
+}
+
+type Mutation {
+  register(input: RegisterInput!): RegisterResult!
+  login(input: LoginInput!): LoginResult!
+}

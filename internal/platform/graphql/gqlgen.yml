@@ -1,0 +1,23 @@
+schema:
+  - schema.graphql
+
+exec:
+  filename: generated.go
+  package: graphql
+
+model:
+  filename: models_gen.go
+  package: graphql
+
+models:
+  User:
+    model: novalift/internal/modules/user/domain/entity.User
+
+resolver:
+  layout: follow-schema
+  dir: resolvers
+  package: resolvers
+
+autobind:
+  - "novalift/internal/modules/user/application/command"
+  - "novalift/internal/modules/user/domain/entity"
